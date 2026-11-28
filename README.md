@@ -23,12 +23,13 @@
 | Projekt | Was | Repo |
 |---|---|---|
 | Musik-Listen | belegte Listen für die Musiktruhe (`listen.json`) | [musik-listen](https://github.com/inandoutliner/musik-listen) |
+| Schaukasten-Karten | Karten fürs Zeitstrahl-Spiel Schaukasten (`karten.json`) | [schaukasten-karten](https://github.com/inandoutliner/schaukasten-karten) |
 
 ## Native Apps (privat)
 
 | Projekt | Was | Repo |
 |---|---|---|
-| Fernbedienung | iPhone-App + Box-App „Schwarz“ mit Musiktruhe (Spotify + ARD Sounds) | [fernbedienung](https://github.com/inandoutliner/fernbedienung) 🔒 |
+| Fernbedienung | iPhone-App + Box-App „Schwarz“ mit Musiktruhe (Spotify + ARD Sounds), Kartentisch, Leierkasten und Schaukasten (in Arbeit) | [fernbedienung](https://github.com/inandoutliner/fernbedienung) 🔒 |
 | Begegnungs Beleg | iPhone-App: Foto + Zitat auf den Phomemo T02 | [begegnungsbeleg](https://github.com/inandoutliner/begegnungsbeleg) 🔒 |
 | Weiter Writer (iPhone) | Stimmgerät, Metronom, Mehrspur-Studio | [weiterwriter](https://github.com/inandoutliner/weiterwriter) 🔒 |
 
