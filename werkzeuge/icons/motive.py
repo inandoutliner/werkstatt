@@ -185,6 +185,18 @@ def zuzweit():
     bm = np.clip(bm - cv2.dilate(am, np.ones((45, 45), np.uint8)), 0, 1)
     return {'a': am, 'b': bm}
 
+def fontcollector():
+    """Namensschild mit Entgitterrahmen: „Ff" im Rahmen, dahinter ein zweites Schild im hellen Ton."""
+    a, b, v = leer(), leer(), leer(); da, db, dv = ImageDraw.Draw(a), ImageDraw.Draw(b), ImageDraw.Draw(v)
+    dx, dy = C - 970, C - 915
+    db.rectangle([560 + dx, 330 + dy, 1640 + dx, 1010 + dy], fill=255)
+    dv.rectangle([300 + dx, 640 + dy, 1500 + dx, 1500 + dy], fill=255)
+    da.rectangle([300 + dx, 640 + dy, 1500 + dx, 1500 + dy], outline=255, width=64)
+    da.text((900 + dx, 1070 + dy), 'Ff', font=schrift(760), fill=255, anchor='mm')
+    am, bm = fertig(a), fertig(b)
+    bm = np.clip(bm - cv2.dilate(fertig(v), np.ones((45, 45), np.uint8)), 0, 1)
+    return {'a': am, 'b': bm}
+
 MOTIVE = [
     ('Werkstatt', werkstatt, 'WERKSTATT'),
     ('Abwickler', abwickler, 'FALTEN'),
@@ -195,6 +207,7 @@ MOTIVE = [
     ('Rechenfreunde', rechnen, 'RECHNEN'),
     ('Weihnachten', weihnachten, 'FEST'),
     ('Zu zweit', zuzweit, 'ZWEIT'),
+    ('Font Collector', fontcollector, 'SCHRIFT'),
 ]
 
 
