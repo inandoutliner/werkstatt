@@ -197,8 +197,34 @@ def fontcollector():
     bm = np.clip(bm - cv2.dilate(fertig(v), np.ones((45, 45), np.uint8)), 0, 1)
     return {'a': am, 'b': bm}
 
-MOTIVE = [
-    ('Werkstatt', werkstatt, 'WERKSTATT'),
+def schaukasten():
+    """Zeitstrahl mit zwei hängenden Karten, die neue Karte mit „?“ schwebt darüber."""
+    b = leer(); db = ImageDraw.Draw(b)
+    y = C + 470
+    linie, karten = leer(), leer(); dl, dk = ImageDraw.Draw(linie), ImageDraw.Draw(karten)
+    dl.rounded_rectangle([110, y - 34, D - 110, y + 34], 34, fill=255)       # Zeitstrahl
+    for cx in (C - 540, C + 540):                                            # liegende Karten, hochkant
+        dk.rounded_rectangle([cx - 210, y - 300, cx + 210, y + 300], 56, fill=255)
+    luft = cv2.dilate(fertig(karten), np.ones((70, 70), np.uint8))           # Strahl läuft mit Abstand dahinter
+    loch = leer(); dh = ImageDraw.Draw(loch)
+    for cx in (C - 540, C + 540):
+        dh.rounded_rectangle([cx - 150, y - 240, cx + 150, y + 40], 30, fill=255)   # Bildfeld
+        dh.rounded_rectangle([cx - 150, y + 110, cx + 150, y + 150], 20, fill=255)  # Titelzeile
+    karten_m = np.clip(fertig(karten) - fertig(loch), 0, 1)
+    w, h, cy = 260, 370, C - 330                                             # neue Karte, leicht gedreht
+    ang = math.radians(-8)
+    def dreh(pts):
+        return [(C + x * math.cos(ang) - yy * math.sin(ang), cy + x * math.sin(ang) + yy * math.cos(ang)) for x, yy in pts]
+    db.polygon(dreh([(-w, -h), (w, -h), (w, h), (-w, h)]), fill=255)
+    fr = schrift(540)
+    t = leer(); ImageDraw.Draw(t).text((C, cy), '?', font=fr, fill=255, anchor='mm')
+    t = t.rotate(8, center=(C, cy), resample=0)
+    tm = fertig(t)
+    bm = np.clip(fertig(b) - tm, 0, 1)
+    am = np.clip(np.clip(fertig(linie) - luft, 0, 1) + karten_m + tm * (fertig(b) > 0), 0, 1)
+    return {'a': am, 'b': bm}
+
+MOTIVE = [    ('Werkstatt', werkstatt, 'WERKSTATT'),
     ('Abwickler', abwickler, 'FALTEN'),
     ('Modellgenerator', modellgenerator, 'MODELL'),
     ('In And Out Liner', outliner, 'LINER'),
@@ -208,6 +234,7 @@ MOTIVE = [
     ('Weihnachten', weihnachten, 'FEST'),
     ('Zu zweit', zuzweit, 'ZWEIT'),
     ('Font Collector', fontcollector, 'SCHRIFT'),
+    ('Schaukasten', schaukasten, 'ZEIT'),
 ]
 
 

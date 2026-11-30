@@ -17,6 +17,7 @@
 | Weihnachten | Fotokalender + Wichteln (noch nicht aktiv) | weihnachten.inandoutliner.de | [weihnachten](https://github.com/inandoutliner/weihnachten) |
 | Fotokalender A4 | A4-Kalender zu zweit, Fotos von zwei iPhones, liegt im selben Repo | weihnachten.inandoutliner.de/a4/ | [weihnachten/a4](https://github.com/inandoutliner/weihnachten/tree/main/a4) |
 | Font Collector | freie Schriften sammeln + Namensschilder als Cricut-SVG (12 × 12″, Vinyl) | [öffnen](https://inandoutliner.github.io/fontcollector/) | [fontcollector](https://github.com/inandoutliner/fontcollector) |
+| Schaukasten | Zeitstrahl-Spiel (wie Hitster) auf dem Handy, gemeinsam oder gegeneinander, offline spielbar | [öffnen](https://inandoutliner.github.io/schaukasten-karten/) | [schaukasten-karten](https://github.com/inandoutliner/schaukasten-karten) |
 | Zu zweit | geteilte To-do-Liste für zwei, nach nächstem Anlass sortiert, mit Neuseeland-Karte für Orte | [öffnen](https://inandoutliner.github.io/zuzweit/) | [zuzweit](https://github.com/inandoutliner/zuzweit) |
 
 ## Daten
@@ -24,7 +25,7 @@
 | Projekt | Was | Repo |
 |---|---|---|
 | Musik-Listen | belegte Listen für die Musiktruhe (`listen.json`) | [musik-listen](https://github.com/inandoutliner/musik-listen) |
-| Schaukasten-Karten | Karten fürs Zeitstrahl-Spiel Schaukasten (`karten.json`) | [schaukasten-karten](https://github.com/inandoutliner/schaukasten-karten) |
+| Schaukasten-Karten | Karten fürs Zeitstrahl-Spiel Schaukasten (`karten.json`, fertige Bilder in `bilder/`), dieselben Daten für Box und Web-App | [schaukasten-karten](https://github.com/inandoutliner/schaukasten-karten) |
 
 ## Native Apps (privat)
 
