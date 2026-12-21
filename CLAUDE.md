@@ -18,6 +18,25 @@ Einstieg ist immer `README.md` in diesem Repo. Sie listet alle Projekte, Repos u
    - Hat der Mac-Klon eigene, nicht gepushte Änderungen (`git status`), nicht mergen, sondern den Nutzer fragen.
    - Fällt das aus, holt der Nutzer die Änderung mit GitHub Desktop („Pull origin“).
 
+## Gestaltung: Stil-Bibliothek
+
+Projekte haben unterschiedliche Stile, aber nicht jedes Mal einen neuen. Die Stile liegen als Claude-Artefakte der Art **Design System** (privat, in Claude unter Bibliothek → Artefakte; Liste per `list_artifacts` mit `type: "Design System"`):
+
+| Stil | Für | Im Einsatz |
+|---|---|---|
+| Kartendruck | Box, Fernseher, Familie, Spiele, alles wie aus Papier | Fernbedienung, Box „Schwarz“, Schaukasten |
+| Thermobon | alles, was gedruckt wird (Bon, Sticker, Etiketten, Piktogramme) | Begegnungs Beleg |
+| Plakat | Feste, Einladungen, Paar- und Familien-Apps | Hochzeitskarten, Zu zweit |
+| Werkbank | Werkzeuge mit Reglern, Maßen und Export (Plotter) | In And Out Liner (Abwickler, Modellgenerator folgen) |
+| Nacht + Limette | Kataloge, Sammlungen, Marken-Seiten | Mat Filler |
+| Atlas-Druck | Lern- und Wissensseiten, Karten, Zeitstrahlen, Neuseeland | noch keins |
+
+- **Neues Projekt oder Redesign:** zuerst den Nutzer einen Stil aus dieser Liste wählen lassen (mit kurzer Empfehlung), dann die `README.md` und `tokens.json` des gewählten Design Systems lesen und daraus bauen.
+- **Bestehendes Projekt:** den Stil aus der Tabelle nehmen, nicht neu erfinden.
+- **Neuer Stil** nur, wenn keiner passt und der Nutzer zustimmt: dann als neues Design System anlegen und hier eine Zeile ergänzen.
+- Ändert sich ein Stil in einer App (Farbe, Schrift), auch das Design System nachziehen.
+- Die Werkstatt-Grundregeln (kein KI-Look, eigene Schriften, Lizenzen) stehen in jedem Design System.
+
 ## Projektstand (privat)
 
 Was in welchem Projekt gerade läuft, steht nicht hier (dieses Repo ist öffentlich), sondern in `STAND.md` im privaten Repo `inandoutliner/werkstatt-stand`.
