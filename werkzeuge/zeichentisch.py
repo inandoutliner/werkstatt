@@ -46,11 +46,14 @@ if rest := re.findall(r'(?:src|href)="?https?://[^" >]+', h):
 if 'handschrift.ttf' in h + (quelle / 'app.js').read_text():
     sys.exit('handschrift.ttf wird noch direkt geladen')
 
-(ziel / 'index.html').write_text(h)
 shutil.copyfile(quelle / 'app.js', ziel / 'app.js')
 for ordner, art in (('modelle', '*.js'), ('bilder', '*.png')):
     shutil.rmtree(ziel / ordner, ignore_errors=True)
     (ziel / ordner).mkdir()
     for f in sorted((quelle / ordner).glob(art)):
         shutil.copyfile(f, ziel / ordner / f.name)
+# Telefonnummern auf Schildern bleiben aus dem öffentlichen Repo draußen
+for f in (ziel / 'modelle').glob('*.js'):
+    f.write_text(re.sub(r",\['Ph\. [^\]]*\]", '', f.read_text()))
+(ziel / 'index.html').write_text(h)
 print('übernommen:', ', '.join(f.stem for f in sorted((ziel / 'bilder').glob('*.png'))))
