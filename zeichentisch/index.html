@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<title>Zeichentisch</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-title" content="Zeichentisch">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#2456a6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f2a57" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+@font-face{font-family:Jost;src:url(fremd/jost.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:Handschrift;src:url(fremd/jost.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#2456a6,#0f2a57);--panel:light-dark(#1b4488,#0a1f42);--ink:#fff;--soft:light-dark(#d5e2f7,#b9cbe8);--hot:#ffd84a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 Jost,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1100px;margin:auto;padding:16px;display:grid;gap:20px}
+h1{font:400 42px/1 Handschrift,Jost,sans-serif;margin:0}
+h2{font-size:17px;font-weight:600;margin:0 0 8px}
+p{margin:0;color:var(--soft)}
+#modelle{display:flex;gap:12px;overflow-x:auto;margin:0 -16px;padding:4px 16px 8px}
+#modelle>div{flex:0 0 118px;position:relative}
+#modelle a{display:grid;gap:6px;color:#fff;text-decoration:none;font-weight:500;font-size:16px;line-height:1.2;align-content:start}
+#modelle img{width:118px;height:118px;display:block;background:#fff;border:4px solid #fff;border-radius:4px}
+#modelle a[aria-current=true]{color:var(--hot);font-weight:600}
+#modelle a[aria-current=true] img{border-color:var(--hot)}
+#modelle .korb{flex:0 0 118px;height:118px;border-style:dashed}
+.weg img{opacity:.45}
+.x{position:absolute;top:0;right:0;width:44px;height:44px;padding:0;border:0;display:grid;place-items:center;font-size:0}
+.x::before{content:"×";width:28px;height:28px;border-radius:50%;background:#153a78;color:#fff;font:500 22px/26px Jost,sans-serif;text-align:center}
+#reiter{display:flex;gap:4px;overflow-x:auto;margin:0 -16px;padding:0 10px;scrollbar-width:none;border-bottom:1.5px solid #ffffff40}
+#reiter::-webkit-scrollbar{display:none}
+#reiter button{flex:none;border:0;border-bottom:4px solid transparent;border-radius:0;padding:8px 10px;font-weight:600;font-size:18px}
+#reiter button[aria-expanded=true]{color:var(--hot);border-color:var(--hot)}
+#reiter button:focus-visible{outline-offset:-3px}
+.opt{display:grid;gap:12px}.opt[hidden]{display:none}
+#sheet{background:#fff;display:grid;place-items:center;box-shadow:0 10px 30px #0005;margin:auto;width:min(100%,460px,calc(50svh*var(--r,1)))}
+#view{display:block;width:100%;touch-action:none;cursor:grab}
+#view:active{cursor:grabbing}
+.stage{display:grid;gap:12px;align-content:start}
+.panel{display:grid;gap:14px;align-content:start}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+button{font:500 16px/1.2 Jost,system-ui,sans-serif;min-height:44px;padding:8px 14px;border:1.5px solid #ffffff70;border-radius:4px;background:transparent;color:#fff;cursor:pointer}
+button[aria-pressed=true]{background:#fff;color:#153a78;border-color:#fff}
+button.main{background:var(--hot);border-color:var(--hot);color:#1d1a00;font-weight:600;font-size:18px;min-height:52px;width:100%}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+label{display:grid;gap:6px;font-weight:600}
+input{font:16px Jost,system-ui,sans-serif;min-height:44px;padding:8px 12px;border:0;border-radius:4px;background:#fff;color:#111;width:100%}
+#shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;margin-top:12px}
+figure{position:relative;margin:0;display:grid;gap:8px;align-content:start}
+figure img{width:100%;background:#fff;display:block;-webkit-touch-callout:default}
+figcaption{font-size:15px;color:var(--soft)}
+section.out{background:var(--panel);margin:0 -16px;padding:20px 16px}
+#msg:empty{display:none}#msg{color:#fff;font-weight:500}
+@media(max-width:799px){main{gap:12px}h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media(min-width:800px){#sheet{width:460px}#reiter{flex-wrap:wrap;margin:0;padding:0}main{grid-template-columns:460px minmax(0,1fr);gap:28px 36px;padding:28px}#modelle{grid-column:1/-1;margin:0;padding:4px 0 8px}section.out{grid-column:1/-1;margin:0;padding:24px;border-radius:4px}}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+</style></head><body>
+<main>
+<nav id="modelle" aria-label="Modelle"></nav>
+<div class="stage">
+<h1 id="name">Zeichentisch</h1>
+<div id="sheet"><canvas id="view" width="576" height="384" tabindex="0" role="img" aria-label="Zeichnung, drehbar"></canvas></div>
+</div>
+<div class="panel">
+<nav id="reiter" aria-label="Optionen"></nav>
+<div class="opt" id="o-stil" data-name="Stil"><div class="row" data-opt="stil"></div></div>
+<div class="opt" id="o-zeichnung" data-name="Zeichnung"><div class="row" id="flags"></div></div>
+<div class="opt" id="o-strich" data-name="Strich"><div class="row" data-opt="line"></div></div>
+<div class="opt" id="o-screenshot" data-name="Screenshot"><div class="row" id="art"></div><button class="main" id="shoot">Screenshot aufnehmen</button></div>
+<div class="opt" id="o-ansicht" data-name="Ansicht"><div class="row" id="views"></div></div>
+<div class="opt" id="o-zoom" data-name="Zoom"><div class="row"><button id="zout">Kleiner</button><button id="zin">Größer</button></div></div>
+<div class="opt" id="o-projektion" data-name="Projektion"><div class="row" data-opt="ortho"></div></div>
+<div class="opt" id="o-blatt" data-name="Blatt"><div class="row" data-opt="format"></div></div>
+<div class="opt" id="o-text" data-name="Schriftfeld"><label for="title">Text im Schriftfeld<input id="title" maxlength="24" autocomplete="off"></label></div>
+<p>Im Bild ziehen dreht, zwei Finger zoomen und verschieben.</p>
+</div>
+<section class="out"><h2>Deine Screenshots</h2>
+<p id="hint">Noch keiner da. Such dir oben eine Perspektive aus und nimm sie auf.</p>
+<p id="msg" role="status"></p><div id="shots"></div></section>
+</main>
+<script src="fremd/three.min.js"></script>
+<script src="modelle/hilfe.js"></script>
+<script src="modelle/hand.js"></script>
+<script src="modelle/trinkbrunnen.js"></script>
+<script src="modelle/gartenpavillon.js"></script>
+<script src="modelle/elefant.js"></script>
+<script src="modelle/pizza.js"></script>
+<script src="modelle/stuhl.js"></script>
+<script src="app.js"></script>
+</body></html>

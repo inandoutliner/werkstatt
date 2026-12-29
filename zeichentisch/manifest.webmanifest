@@ -1,0 +1,13 @@
+{
+  "name": "Zeichentisch",
+  "short_name": "Zeichentisch",
+  "start_url": "/werkstatt/zeichentisch/",
+  "scope": "/werkstatt/zeichentisch/",
+  "display": "standalone",
+  "background_color": "#2456a6",
+  "theme_color": "#2456a6",
+  "icons": [
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
