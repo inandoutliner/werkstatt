@@ -90,24 +90,25 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
 <p id="hint">Noch keiner da. Such dir oben eine Perspektive aus und nimm sie auf.</p>
 <p id="msg" role="status"></p><div id="shots"></div></section>
 </main>
-<script src="fremd/three.min.js?bf46cd0dbd"></script>
-<script src="modelle/hilfe.js?bf46cd0dbd"></script>
-<script src="modelle/hand.js?bf46cd0dbd"></script>
-<script src="modelle/trinkbrunnen.js?bf46cd0dbd"></script>
-<script src="modelle/gartenpavillon.js?bf46cd0dbd"></script>
-<script src="modelle/elefant.js?bf46cd0dbd"></script>
-<script src="modelle/pizza.js?bf46cd0dbd"></script>
-<script src="modelle/stuhl.js?bf46cd0dbd"></script>
-<script src="modelle/armlehnstuhl.js?bf46cd0dbd"></script>
-<script src="modelle/dreirad.js?bf46cd0dbd"></script>
-<script src="modelle/motorrad.js?bf46cd0dbd"></script>
-<script src="modelle/tuermchenhaus.js?bf46cd0dbd"></script>
-<script src="modelle/wasserspiel.js?bf46cd0dbd"></script>
-<script src="modelle/maoritor.js?bf46cd0dbd"></script>
-<script src="app.js?bf46cd0dbd"></script>
+<script src="fremd/three.min.js?5591cc6acf"></script>
+<script src="modelle/hilfe.js?5591cc6acf"></script>
+<script src="modelle/hand.js?5591cc6acf"></script>
+<script src="modelle/trinkbrunnen.js?5591cc6acf"></script>
+<script src="modelle/gartenpavillon.js?5591cc6acf"></script>
+<script src="modelle/elefant.js?5591cc6acf"></script>
+<script src="modelle/pizza.js?5591cc6acf"></script>
+<script src="modelle/stuhl.js?5591cc6acf"></script>
+<script src="modelle/armlehnstuhl.js?5591cc6acf"></script>
+<script src="modelle/dreirad.js?5591cc6acf"></script>
+<script src="modelle/motorrad.js?5591cc6acf"></script>
+<script src="modelle/tuermchenhaus.js?5591cc6acf"></script>
+<script src="modelle/wasserspiel.js?5591cc6acf"></script>
+<script src="modelle/maoritor.js?5591cc6acf"></script>
+<script src="modelle/kameramast.js?5591cc6acf"></script>
+<script src="app.js?5591cc6acf"></script>
 <script>
 // Beim Öffnen und Zurückkehren nach einem neuen Stand sehen und dann neu laden (nicht, solange Screenshots offen sind)
-{const S='bf46cd0dbd',sieh=async()=>{try{
+{const S='5591cc6acf',sieh=async()=>{try{
   const n=(await (await fetch(location.pathname,{cache:'reload'})).text()).match(/const S='([0-9a-f]+)'/)?.[1];
   if(n&&n!==S&&sessionStorage.neu!==n&&!document.querySelector('#shots figure')){sessionStorage.neu=n;location.reload()}
 }catch(e){}};
