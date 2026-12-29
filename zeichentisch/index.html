@@ -18,7 +18,7 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 Jost,system-ui,sans-serif;overflow-x:clip}
 main{max-width:1100px;margin:auto;padding:16px;display:grid;gap:20px}
-h1{font:400 42px/1 Handschrift,Jost,sans-serif;margin:0}
+h1{font:400 42px/1 var(--schrift,Handschrift,Jost,sans-serif);margin:0}
 h2{font-size:17px;font-weight:600;margin:0 0 8px}
 p{margin:0;color:var(--soft)}
 #modelle{display:flex;gap:12px;overflow-x:auto;margin:0 -16px;padding:4px 16px 8px}
@@ -36,6 +36,11 @@ p{margin:0;color:var(--soft)}
 #reiter button{flex:none;border:0;border-bottom:4px solid transparent;border-radius:0;padding:8px 10px;font-weight:600;font-size:18px}
 #reiter button[aria-expanded=true]{color:var(--hot);border-color:var(--hot)}
 #reiter button:focus-visible{outline-offset:-3px}
+.schrift{display:flex}.schrift button:first-child{font-size:19px}
+.schrift .xs{border-left:0;border-radius:0 4px 4px 0;font-size:22px;padding:0;width:44px}.schrift button:has(+.xs){border-radius:4px 0 0 4px}
+.datei{position:relative;justify-self:start}.datei span{display:grid;place-items:center;min-height:44px;padding:8px 14px;border:1.5px dashed #ffffffa0;border-radius:4px;font-size:16px}
+.datei input{position:absolute;inset:0;height:100%;opacity:0;cursor:pointer}.datei:focus-within span{outline:3px solid var(--hot);outline-offset:2px}
+#schriftmsg:empty{display:none}#schriftmsg{color:#fff}
 .opt{display:grid;gap:12px}.opt[hidden]{display:none}
 #sheet{background:#fff;display:grid;place-items:center;box-shadow:0 10px 30px #0005;margin:auto;width:min(100%,460px,calc(50svh*var(--r,1)))}
 #view{display:block;width:100%;touch-action:none;cursor:grab}
@@ -75,7 +80,10 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
 <div class="opt" id="o-zoom" data-name="Zoom"><div class="row"><button id="zout">Kleiner</button><button id="zin">Größer</button></div></div>
 <div class="opt" id="o-projektion" data-name="Projektion"><div class="row" data-opt="ortho"></div></div>
 <div class="opt" id="o-blatt" data-name="Blatt"><div class="row" data-opt="format"></div></div>
-<div class="opt" id="o-text" data-name="Schriftfeld"><label for="title">Text im Schriftfeld<input id="title" maxlength="24" autocomplete="off"></label></div>
+<div class="opt" id="o-text" data-name="Schrift"><div class="row" id="schriften"></div>
+<label class="datei"><span>Eigene Schrift laden</span><input type="file" id="datei" multiple></label>
+<p id="schriftmsg" role="status"></p>
+<label for="title">Text im Schriftfeld<input id="title" maxlength="24" autocomplete="off"></label></div>
 <p>Im Bild ziehen dreht, zwei Finger zoomen und verschieben.</p>
 </div>
 <section class="out"><h2>Deine Screenshots</h2>

@@ -1,5 +1,9 @@
 {
 const $=s=>document.querySelector(s),T=THREE,D=Math.PI/180;
+// Eingebaute Schrift für Titel und Schriftfeld. Welche Datei dahintersteht, legt allein @font-face in index.html fest
+const STANDARD={name:'Standard',familie:'Handschrift'};
+let schriften=[],schrift=''; // selbst geladene Schriften [{name,familie}], schrift = Name der gewählten, leer = Standard
+const familie=()=>`"${(schriften.find(f=>f.name===schrift)||STANDARD).familie}",Jost,sans-serif`;
 const MODELLE=self.MODELLE||[],SS=3;
 // Wechselt mit dem gewählten Modell, siehe lade()
 let M,model,home,Z,VIEWS={},meshes=[];
@@ -104,7 +108,7 @@ function drawSheet(cv,K=1){
     [['Vorne',{az:0,el:0}],['Seite',{az:90,el:0}],['Oben',{az:0,el:89}],['Ansicht',{...st}]].forEach(([n,v],i)=>{
       const X=i%2*qw,Y=(i>>1)*qh,c=render(qw,qh,i<3?{...p,...v}:{...v,shift:-8},K);
       x.save();x.translate(X,Y);x.beginPath();x.rect(0,0,qw,qh);x.clip();x.drawImage(gl,0,0,qw,qh);axes(x,qw,qh,c);
-      x.font='22px Handschrift,Jost,sans-serif';x.textBaseline='alphabetic';const tw=x.measureText(n).width;x.fillStyle='#fff';x.fillRect(0,0,tw+12,25);x.fillStyle='#000';x.fillText(n,6,19);x.restore()});
+      x.font='22px '+familie();x.textBaseline='alphabetic';const tw=x.measureText(n).width;x.fillStyle='#fff';x.fillRect(0,0,tw+12,25);x.fillStyle='#000';x.fillText(n,6,19);x.restore()});
     x.fillStyle='#000';x.fillRect(qw,0,1,qh*2);x.fillRect(0,qh,w,1);
   }else{const c=render(w,h,{...st,shift:st.feld?FELD/2:0},K);x.drawImage(gl,0,0,w,h);x.save();x.beginPath();x.rect(0,0,w,H);x.clip();axes(x,w,h,c);x.restore()}
   if(st.feld)feld(x,w,h);
@@ -120,7 +124,7 @@ function axes(x,w,h,c){
     for(const [col,lw] of [['#fff',4],['#000',1.4]]){x.strokeStyle=col;x.lineWidth=lw;x.setLineDash([16,5,3,5]);x.beginPath();x.moveTo(...p);x.lineTo(...q);x.stroke()}
     x.setLineDash([]);for(const m of [p,q]){x.beginPath();x.arc(m[0],m[1],w<300?3:4.5,0,7);x.fillStyle='#fff';x.fill();x.stroke()}}}
 function feld(x,w,h){
-  const F=FELD,fit=(t,s,W)=>{do{x.font=`${s}px Handschrift,Jost,sans-serif`}while(x.measureText(t).width>W&&--s>11)};
+  const F=FELD,fit=(t,s,W)=>{do{x.font=`${s}px ${familie()}`}while(x.measureText(t).width>W&&--s>11)};
   x.fillStyle='#fff';x.fillRect(0,h-F,w,F);x.fillStyle='#000';
   x.fillRect(0,h-F,w,2);x.fillRect(0,h-2,w,2);x.fillRect(0,h-F,2,F);x.fillRect(w-2,h-F,2,F);
   const m=Math.round(w*.52);x.fillRect(m,h-F,1,F);x.fillRect(m,h-F/2,w-m,1);x.textBaseline='alphabetic';
@@ -141,7 +145,7 @@ let vb=[];
 const fb=Object.entries(FLAGS).map(([k,n])=>[mkb($('#flags'),n,()=>{st[k]=st[k]?0:1;draw()}),k]);
 const ob=[];for(const [k,o] of Object.entries({stil:Object.entries(STILE),ortho:[[0,'Perspektive'],[1,'Parallel']],line:[[0,'Fein'],[1,'Normal'],[2,'Kräftig']],format:[['hoch','Hoch'],['lang','Lang'],['quadrat','Quadrat'],['quer','Quer']]}))
   for(const [v,n] of o)ob.push([mkb($(`[data-opt=${k}]`),n,()=>{st[k]=v;draw()}),k,v]);
-const merke=()=>{try{localStorage.setItem('tisch-'+M.id,JSON.stringify(st));localStorage.setItem('tisch',JSON.stringify({modell:M.id,art,offen,weg}))}catch(e){}};
+const merke=()=>{try{localStorage.setItem('tisch-'+M.id,JSON.stringify(st));localStorage.setItem('tisch',JSON.stringify({modell:M.id,art,offen,weg,schrift}))}catch(e){}};
 const ab=Object.entries(ARTEN).map(([k,n])=>[mkb($('#art'),n,()=>{art=k;sync()}),k]);
 function sync(){vb.forEach(([b,n])=>press(b,viewName()===n));fb.forEach(([b,k])=>press(b,st[k]));ob.forEach(([b,k,v])=>press(b,st[k]===v));
   ab.forEach(([b,k])=>press(b,art===k));merke()}
@@ -251,12 +255,32 @@ function lade(m,stand){
   leiste();draw()}
 const suche=id=>da().find(m=>m.id===id),ausHash=()=>suche(location.hash.slice(1));
 addEventListener('hashchange',()=>{const m=ausHash();if(m&&m!==M)lade(m)});
+// --- Eigene Schriften: bleiben nur in diesem Browser (IndexedDB), nichts wird hochgeladen ---
+const kiste=(art,f)=>new Promise((ja,nein)=>{const o=indexedDB.open('tisch-schriften',1);o.onupgradeneeded=()=>o.result.createObjectStore('s',{keyPath:'name'});o.onerror=()=>nein(o.error);
+  o.onsuccess=()=>{const t=o.result.transaction('s',art),a=f(t.objectStore('s'));t.oncomplete=()=>{ja(a.result);o.result.close()};t.onerror=t.onabort=()=>{nein(t.error);o.result.close()}}});
+let nr=0;
+async function schriftLaden(name,data){const f=new FontFace('Eigene'+ ++nr,data);await f.load();document.fonts.add(f);const alt=schriften.find(s=>s.name===name);if(alt){document.fonts.delete(alt.face);schriften=schriften.filter(s=>s!==alt)}schriften.push({name,familie:f.family.replace(/["']/g,''),face:f})}
+function schriftwahl(){
+  const n=$('#schriften');n.textContent='';
+  for(const f of [{name:''},...schriften]){const d=document.createElement('span');d.className='schrift';const b=mkb(d,f.name||STANDARD.name,()=>{schrift=f.name;schriftwahl();draw()});b.style.fontFamily=f.name?`"${f.familie}",Jost`:`"${STANDARD.familie}",Jost`;
+    press(b,schriften.some(s=>s.name===schrift)?schrift===f.name:!f.name);
+    if(f.name){const x=mkb(d,'×',()=>{document.fonts.delete(f.face);schriften=schriften.filter(s=>s!==f);if(schrift===f.name)schrift='';kiste('readwrite',k=>k.delete(f.name)).catch(e=>console.error('IDB',e));schriftwahl();draw()});x.className='xs';x.setAttribute('aria-label',f.name+' entfernen')}
+    n.append(d)}
+  document.documentElement.style.setProperty('--schrift',familie())}
+$('#datei').onchange=async e=>{const L=[...e.target.files],m=$('#schriftmsg');e.target.value='';m.textContent='';
+  for(const f of L){const name=f.name.replace(/\.[^.]+$/,'').slice(0,40);
+    try{const data=await f.arrayBuffer();await schriftLaden(name,data.slice(0));schrift=name;m.textContent=`„${name}“ geladen.`;
+      try{await kiste('readwrite',k=>k.put({name,data}))}catch(_){m.textContent=`„${name}“ geladen, aber nur bis du die Seite schließt.`}
+    }catch(_){m.textContent=`„${f.name}“ ist keine lesbare Schriftdatei. Es gehen TTF, OTF, WOFF und WOFF2.`}}
+  schriftwahl();draw()};
 function start(d){
   let g={};try{g=JSON.parse(localStorage.getItem('tisch')||'{}')}catch(e){}
   if(ARTEN[d?.art||g.art])art=d?.art||g.art;offen=d?.offen??g.offen??'stil';weg=(d?.weg||g.weg||[]).filter(id=>MODELLE.some(m=>m.id===id));if(!da().length)weg=[];klapp();shots=d?.shots||[];shots.forEach(shotEl);hint();
   const alt=suche(d?.modell);lade(alt||ausHash()||suche(g.modell)||da()[0],alt&&d.st);
-  if(document.fonts)document.fonts.load('26px Handschrift').then(draw,()=>{})}
-window.claude?.hot?.snapshot(()=>({modell:M?.id,st,shots,art,offen,weg}));
+  schrift=d?.schrift??g.schrift??'';schriftwahl();
+  document.fonts?.load(`26px "${STANDARD.familie}"`).then(draw,()=>{});
+  kiste('readonly',k=>k.getAll()).then(async L=>{for(const f of L)await schriftLaden(f.name,f.data).catch(()=>{});schriftwahl();draw()}).catch(()=>{})}
+window.claude?.hot?.snapshot(()=>({modell:M?.id,st,shots,art,offen,weg,schrift}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
 const sichernGeht=d=>{dl=d;if(d)document.querySelectorAll('.sv').forEach(b=>b.hidden=false)};
 if(window.claude?.use)window.claude.use('downloads').then(sichernGeht).catch(()=>{});
