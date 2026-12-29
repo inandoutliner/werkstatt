@@ -224,6 +224,23 @@ def schaukasten():
     am = np.clip(np.clip(fertig(linie) - luft, 0, 1) + karten_m + tm * (fertig(b) > 0), 0, 1)
     return {'a': am, 'b': bm}
 
+def zeichentisch():
+    """Zeichentisch von vorn: Platte mit Würfel als Strichzeichnung, Leiste unten, Böcke im hellen Ton."""
+    a, b = leer(), leer(); da, db = ImageDraw.Draw(a), ImageDraw.Draw(b)
+    oben, unten = 330, 1290
+    da.polygon([(C - 640, oben), (C + 640, oben), (C + 800, unten), (C - 800, unten)], fill=255)
+    da.rounded_rectangle([C - 860, unten + 44, C + 860, unten + 134], 30, fill=255)      # Stiftleiste
+    for s in (-1, 1):                                                                    # Böcke
+        db.line([(C + s * 470, unten + 170), (C + s * 640, 1790)], fill=255, width=110)
+        db.line([(C + s * 470, unten + 170), (C + s * 300, 1790)], fill=255, width=110)
+    cx, cy, r = C, 815, 350                                                              # Würfel, Linien bleiben Papier
+    p = [(cx + r * math.cos(math.radians(w)), cy + r * math.sin(math.radians(w))) for w in range(-90, 270, 60)]
+    for q, z in [(p[i], p[(i + 1) % 6]) for i in range(6)] + [((cx, cy), p[i]) for i in (1, 3, 5)]:
+        da.line([q, z], fill=0, width=62)
+        for x, y in (q, z):
+            da.ellipse([x - 31, y - 31, x + 31, y + 31], fill=0)
+    return {'a': fertig(a), 'b': fertig(b)}
+
 MOTIVE = [    ('Werkstatt', werkstatt, 'WERKSTATT'),
     ('Abwickler', abwickler, 'FALTEN'),
     ('Modellgenerator', modellgenerator, 'MODELL'),
@@ -235,6 +252,7 @@ MOTIVE = [    ('Werkstatt', werkstatt, 'WERKSTATT'),
     ('Zu zweit', zuzweit, 'ZWEIT'),
     ('Font Collector', fontcollector, 'SCHRIFT'),
     ('Schaukasten', schaukasten, 'ZEIT'),
+    ('Zeichentisch', zeichentisch, 'ZEICHNEN'),
 ]
 
 
