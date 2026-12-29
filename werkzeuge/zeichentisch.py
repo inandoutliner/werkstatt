@@ -7,7 +7,7 @@ Kopiert app.js, modelle/ und bilder/ unverändert und passt nur index.html an: t
 liegen lokal, dazu Icon und Manifest für den Home-Bildschirm. handschrift.ttf wird NICHT kopiert
 (dieses Repo ist öffentlich), Standard ist hier die neutrale Jost. Eigene Schriften lädt man in der App.
 """
-import pathlib, re, shutil, sys
+import hashlib, pathlib, re, shutil, sys
 
 quelle = pathlib.Path(sys.argv[1])
 ziel = pathlib.Path(__file__).resolve().parent.parent / 'zeichentisch'
@@ -24,6 +24,16 @@ KOPF = '''<meta name="viewport" content="width=device-width,initial-scale=1,view
 JOST = "@font-face{font-family:Jost;src:url(fremd/jost.woff2) format('woff2');font-weight:100 900;font-display:swap}\n"
 RAND = '''body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 '''
+# Die abgelegte App bleibt auf dem iPhone oft tagelang offen und lädt nicht von selbst neu.
+FRISCH = """<script>
+// Beim Öffnen und Zurückkehren nach einem neuen Stand sehen und dann neu laden (nicht, solange Screenshots offen sind)
+{const S='STAND',sieh=async()=>{try{
+  const n=(await (await fetch(location.pathname,{cache:'reload'})).text()).match(/const S='([0-9a-f]+)'/)?.[1];
+  if(n&&n!==S&&sessionStorage.neu!==n&&!document.querySelector('#shots figure')){sessionStorage.neu=n;location.reload()}
+}catch(e){}};
+sieh();document.addEventListener('visibilitychange',()=>{if(!document.hidden)sieh()})}
+</script>
+"""
 
 def ersetze(muster, neu, text):
     text, n = re.subn(muster, lambda _: neu, text)
@@ -55,5 +65,10 @@ for ordner, art in (('modelle', '*.js'), ('bilder', '*.png')):
 # Telefonnummern auf Schildern bleiben aus dem öffentlichen Repo draußen
 for f in (ziel / 'modelle').glob('*.js'):
     f.write_text(re.sub(r",\['Ph\. [^\]]*\]", '', f.read_text()))
+# Kennung aus dem Inhalt, an jede Datei gehängt: neue Stände kommen nie halb aus dem Zwischenspeicher
+h = ersetze(r'</body>', FRISCH + '</body>', h)
+dateien = sorted(f for o in ('modelle', 'bilder', 'fremd') for f in (ziel / o).iterdir()) + [ziel / 'app.js']
+stand = hashlib.sha256(h.encode() + b''.join(f.read_bytes() for f in dateien)).hexdigest()[:10]
+h = re.sub(r'(<script src="[^"]+\.js)"', rf'\1?{stand}"', h).replace("const S='STAND'", f"const S='{stand}'")
 (ziel / 'index.html').write_text(h)
-print('übernommen:', ', '.join(f.stem for f in sorted((ziel / 'bilder').glob('*.png'))))
+print('Stand', stand, 'übernommen:', ', '.join(f.stem for f in sorted((ziel / 'bilder').glob('*.png'))))
