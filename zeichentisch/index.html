@@ -90,16 +90,25 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
 <p id="hint">Noch keiner da. Such dir oben eine Perspektive aus und nimm sie auf.</p>
 <p id="msg" role="status"></p><div id="shots"></div></section>
 </main>
-<script src="fremd/three.min.js"></script>
-<script src="modelle/hilfe.js"></script>
-<script src="modelle/hand.js"></script>
-<script src="modelle/trinkbrunnen.js"></script>
-<script src="modelle/gartenpavillon.js"></script>
-<script src="modelle/elefant.js"></script>
-<script src="modelle/pizza.js"></script>
-<script src="modelle/stuhl.js"></script>
-<script src="modelle/armlehnstuhl.js"></script>
-<script src="modelle/dreirad.js"></script>
-<script src="modelle/motorrad.js"></script>
-<script src="app.js"></script>
+<script src="fremd/three.min.js?e9c1b013e6"></script>
+<script src="modelle/hilfe.js?e9c1b013e6"></script>
+<script src="modelle/hand.js?e9c1b013e6"></script>
+<script src="modelle/trinkbrunnen.js?e9c1b013e6"></script>
+<script src="modelle/gartenpavillon.js?e9c1b013e6"></script>
+<script src="modelle/elefant.js?e9c1b013e6"></script>
+<script src="modelle/pizza.js?e9c1b013e6"></script>
+<script src="modelle/stuhl.js?e9c1b013e6"></script>
+<script src="modelle/armlehnstuhl.js?e9c1b013e6"></script>
+<script src="modelle/dreirad.js?e9c1b013e6"></script>
+<script src="modelle/motorrad.js?e9c1b013e6"></script>
+<script src="modelle/tuermchenhaus.js?e9c1b013e6"></script>
+<script src="app.js?e9c1b013e6"></script>
+<script>
+// Beim Öffnen und Zurückkehren nach einem neuen Stand sehen und dann neu laden (nicht, solange Screenshots offen sind)
+{const S='e9c1b013e6',sieh=async()=>{try{
+  const n=(await (await fetch(location.pathname,{cache:'reload'})).text()).match(/const S='([0-9a-f]+)'/)?.[1];
+  if(n&&n!==S&&sessionStorage.neu!==n&&!document.querySelector('#shots figure')){sessionStorage.neu=n;location.reload()}
+}catch(e){}};
+sieh();document.addEventListener('visibilitychange',()=>{if(!document.hidden)sieh()})}
+</script>
 </body></html>
