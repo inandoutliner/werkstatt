@@ -1,6 +1,12 @@
 // Kameramast mit Schaltschrank, Maße in Metern aus zwölf Fotos zurückgerechnet. Mastachse bei x=z=0, y oben, Boden bei y=0,
 // Schranktür zeigt nach +z, Zaun steht bei +x. Zwei Motive aus derselben Geometrie: ganzer Mast und Mastkopf allein.
-{const bauMast=kopf=>T=>{
+{// Alles rückt vom Mast weg in seine eigene Blickrichtung, w = Winkel um den Mast, r = Weg, h = Weg nach oben, in Metern
+const anleitungMast=kopf=>{const M=kopf?3:1.3,G=Math.PI/180,R=kopf?.62:1.15,H=kopf?0:1.1,weg=(w,r=1,h=0)=>[Math.sin(w*G)*r*R*M,(H+h)*M,Math.cos(w*G)*r*R*M],
+    l=y=>({p:[[0,y*M,0]],von:[0,H*M,0]}),K=(w,wo)=>[15,...weg(w),{still:1,p:[],wo}], // l: Hilfslinie von der Mastachse, K: Kabel
+    L=[[kopf?'Mast':'Mast, oben',1,[['1-6 56 58-60',0,H*M,0,kopf?{}:{p:[[0,3.05*M,0]]}]]],['Richtantenne',1,[['10-14',...weg(226),l(10.31)],K(226,c=>c.y>9.9*M)]],['LED-Strahler',2,[['20-23',...weg(137),l(9.69)],['25-28',...weg(53),l(9.45)]]],
+      ['Boxkamera',3,[['30-34',...weg(250),l(9.1)],K(250,c=>c.z<0),['36-42',...weg(-30),l(8.96)],K(-30)]],['Dome-Kamera',1,[['45-49',...weg(98),l(8.655)]]],['Schwenkkamera',1,[['50-55 57',...weg(-70),l(8.14)]]],['Großer Strahler',1,[['65-72',...weg(271),l(6.9)]]]];
+    if(!kopf)L.push(['Mast, unten',1,[['80-83']]],['Schild',1,[['84 85',...weg(-86,1,-H),{p:[[0,3.365*M,0]]}]]],['Schaltschrank',1,[['87-92',.9*M,.45*M,.6*M,{von:[.9*M,0,.6*M]}]]],['Betonsockel',1,[[86,.9*M,0,.6*M]]]);return L};
+const bauMast=kopf=>T=>{
   const {V,lerp,add,kurve,blech}=HILFE(T),M=kopf?3:1.3,root=new T.Group(),obj=new T.Group(),env=new T.Group(),Y=V(0,1,0),R0=.061,RM=.0633,RU=.0945,G=Math.PI/180;
   const dir=(az,el=0)=>V(Math.sin(az*G)*Math.cos(el*G),Math.sin(el*G),Math.cos(az*G)*Math.cos(el*G));
   const pol=(az,y,r)=>V(Math.sin(az*G)*r,y,Math.cos(az*G)*r);
@@ -155,6 +161,6 @@
   root.add(obj,env);root.scale.setScalar(M);root.updateMatrixWorld(true);
   return{titel:kopf?'Mastkopf':'Kameramast',datei:kopf?'mastkopf':'kameramast',groesse:16,objekt:obj,umgebung:env,umgebungSichtbar:c=>c.position.y>.2,root,axes:[]}};
 (self.MODELLE??=[]).push({id:'kameramast',name:'Kameramast',beschreibung:'Zeichnung eines Kameramasts mit Schaltschrank und Zaun, drehbar',start:'Vom Weg aus',format:'lang',blatt:(w,h)=>w<h?1.31:1.45,
-  ansichten:{'Vom Weg aus':[-35,8,13.4],'Schranktür':[10,5,13.4],'Vom Zaun aus':[80,8,13.4],'Rückseite':[-162,6,13.4],'Von links':[-90,4,13.4],'Isometrie':[-45,35,12.6],'Von unten':[-28,-35,12.4],'Von oben':[-35,75,8]},bau:bauMast(false)},
+  ansichten:{'Vom Weg aus':[-35,8,13.4],'Schranktür':[10,5,13.4],'Vom Zaun aus':[80,8,13.4],'Rückseite':[-162,6,13.4],'Von links':[-90,4,13.4],'Isometrie':[-45,35,12.6],'Von unten':[-28,-35,12.4],'Von oben':[-35,75,8]},anleitung:anleitungMast(false),bau:bauMast(false)},
 {id:'mastkopf',name:'Mastkopf',beschreibung:'Zeichnung der Kameras, Strahler und Antenne oben am Mast, drehbar',start:'Vom Boden, vorn',format:'lang',blatt:(w,h)=>w<h?1.31:1.45,
-  ansichten:{'Vom Boden, hinten':[-156,-27,11.3],'Vom Boden, vorn':[17,-27,11.3],'Direkt darunter':[-28,-62,8.5],'Von vorn':[0,0,11.7],'Von hinten':[180,0,11.7],'Von links':[-90,0,11.7],'Von rechts':[90,0,11.7],'Isometrie':[-135,35,11.2],'Von oben':[-150,80,7.5]},bau:bauMast(true)})}
+  ansichten:{'Vom Boden, hinten':[-156,-27,11.3],'Vom Boden, vorn':[17,-27,11.3],'Direkt darunter':[-28,-62,8.5],'Von vorn':[0,0,11.7],'Von hinten':[180,0,11.7],'Von links':[-90,0,11.7],'Von rechts':[90,0,11.7],'Isometrie':[-135,35,11.2],'Von oben':[-150,80,7.5]},anleitung:anleitungMast(true),bauBlick:[17,14],bau:bauMast(true)})}

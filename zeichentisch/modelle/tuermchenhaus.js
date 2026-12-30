@@ -3,6 +3,9 @@
 (self.MODELLE??=[]).push({id:'tuermchenhaus',name:'Haus mit Türmchen',beschreibung:'Zeichnung des Holzhäuschens mit Türmchen, drehbar',start:'Bank und rechte Seite',format:'quer',
   blatt:(w,h)=>w<h?1.12*h/w:w>h?1.1:1.12,
   ansichten:{'Bank und rechte Seite':[43,4,18],'Bank und linke Seite':[-42,4,18],'Frontal':[0,3,16.4],'Rückseite rechts':[137,20,19],'Rückseite links':[-138,21,19],'Rückseite':[180,3,16.4],'Rechte Seite':[90,3,16.4],'Linke Seite':[-90,3,16.4],'Von oben':[0,88,14],'Isometrie':[45,35,19.5],'In die Nische':[14,-3,16.4]},
+  roentgenGrob:1,bauBlick:[43,14],
+  anleitung:[['Haus',1,[['1-9 12-21 26-29']]],['Bank',1,[['22-25',0,-.3,4.4,{p:[[1,.6,-1.6],[8,.6,-1.6]]}]]],['Stütze',1,[['10 11',0,0,2]]],['Dachrinne',1,[['35-37',0,1.5,0,{p:[[-.7,3.9,.7],[9.7,3.9,.7],[9.7,3.9,-6.6]]}]]],['Dach',1,[['34 38-44',0,3.2,0,{p:[[-.7,3.9,.7],[9.7,3.9,.7],[9.7,3.9,-6.6]]}]]],['Türmchen',1,[['55-65',0,4.4,0]]],['Turmdach',1,[['66-73',0,5.9,0]]],
+    ['Solarplatte',1,[['45-48',-.6,5.2,0]]],['Lüftungsrohr',4,[[49,-.8,4.7,0,{still:1}],[50,0,4.7,0,{still:1}],[51,.6,4.6,0],[52,0,4.7,-.8,{still:1}]]],['Fallrohr',2,[['53 54',-1.6,.3,1,{wo:c=>c.x<5}],['53 54',1.9,.3,-.6]]],['Rankgitter',1,[['30-33',0,0,-4,{p:[[3,3,-6],[6.6,3,-6]]}]]]],
   bau(T){
   const {V,add,box,loft}=HILFE(T),PI=Math.PI,root=new T.Group(),obj=new T.Group(),env=new T.Group();
   const W=9,D=5.913,C=-D/2,B0=.17,B1=3.74,ZR=-1.93,WD=.15; // Breite, Tiefe, Mitte, Wandunterkante, Wandoberkante, Nischenrückwand, Wanddicke

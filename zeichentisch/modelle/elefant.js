@@ -3,6 +3,9 @@
 (self.MODELLE??=[]).push({id:'elefant',name:'Stahlelefant',beschreibung:'Zeichnung des Stahlelefanten, drehbar',start:'Rüsselseite',format:'quer',
   blatt:(w,h)=>w<h?1.12*h/w:w>h?.8:1.12,
   ansichten:{'Rüsselseite':[-22,10,16],'Von schräg oben':[-28,34,16.5],'Andere Seite':[190,34,16.5],'Von hinten':[78,42,20.5],'Linke Seite':[0,0,16],'Rechte Seite':[180,0,16],'Von vorne':[-90,4,12],'Von oben':[0,88,17],'Isometrie':[-45,35,16]},
+  bauBlick:[-28,24],
+  anleitung:[['Rumpf',1,[[1]]],['Kopf',1,[['20-22',-1.6,.3,0]]],['Ohr',2,[[24,-1,2,2.2],[25,-1,2,-2.2]]],['Rüssel',1,[['30-43',-3.1,.3,0,{p:[[-2.95,2.8,0]]}]]],['Stoßzahn',2,[['44 45',-2.6,-.5,1.5],['46 47',-2.6,-.5,-1.5]]],
+    ['Rohrbogen',4,[[2,0,0,1.1],[5,0,0,1.1,{still:1}],[8,0,0,-1.1],[11,0,0,-1.1,{still:1}]]],['Fußrohr',4,[['3 4',0,-1,1.1],['6 7',0,-1,1.1],['9 10',0,-1,-1.1,{still:1}],['12 13',0,-1,-1.1,{still:1}]]],['Schwanz',1,[[48,1.3,.4,0]]]],
   bau(T){
   const {V,add,rohr,umriss,abstand,blech}=HILFE(T),PI=Math.PI,root=new T.Group(),obj=new T.Group(),env=new T.Group();
   // Rumpf: Rohr mit gewölbten Böden

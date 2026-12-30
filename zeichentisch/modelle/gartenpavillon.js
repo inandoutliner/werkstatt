@@ -3,6 +3,9 @@
 (self.MODELLE??=[]).push({id:'gartenpavillon',name:'Gartenpavillon',beschreibung:'Zeichnung des Gartenpavillons, drehbar',start:'Von der Tankseite',format:'quer',
   blatt:(w,h)=>w<h?1.1*h/w:w>h?.9:1.05, // Zoomfaktor je Blattformat
   ansichten:{'Von der Tankseite':[-37,3,16],'Straßenseite':[9,8,16.2],'Von der Stirnseite':[72,5,17],'Vom Garten':[148,12,16.5],'Frontal':[0,0,16],'Rechte Seite':[90,0,15],'Linke Seite':[-90,0,15],'Rückseite':[180,0,16.8],'Von oben':[0,88,18.5],'Isometrie':[45,35,19],'Unters Dach':[52,-6,15.5]}, // Winkel links/rechts, oben/unten, Bildgröße
+  roentgenGrob:1,bauBlick:[-37,18],
+  anleitung:[['Wellblechdach',1,[['26-29',0,5.6,0,{p:[[-.5,4.4,1],[9.4,4.4,1],[-.5,4.9,-3],[9.4,4.9,-3]]}]]],['Dachrahmen',1,[['21-25',0,4.2,0,{p:[]}]]],['Doppelzange',4,[['12-19 36',0,2.6,0,{p:[[0,3.9,1],[3.06,3.9,1],[5.95,3.9,1],[9,3.9,1],[0,4.9,-5.3],[3.06,4.9,-5.3],[5.95,4.6,-3.9],[9,4.6,-3.9]]}]]],['Querbalken',3,[[20,0,1.2,0,{p:[[1.66,4,.4],[4.49,4,.4],[7.47,4,.4]]}]]],
+    ['Holzpfosten',7,[['1-7']]],['Stahlrohr',4,[['8-11']]],['Lattenfeld',6,[['30-35',0,0,2.4,{p:[[.8,1.8,.1],[2.4,2,.1],[3.8,1.8,.1],[5.2,3,.1],[6.7,1.8,.1],[8.2,2,.1]]}]]],['Deckfeld',6,[['50-75',0,-1.7,0,{p:[[0,0,0],[3.06,0,0],[5.95,0,0],[9,0,0]]}]]],['Regentank',1,[['37-44',-2,0,0]]]],
   bau(T){
   const V=(x,y,z)=>new T.Vector3(x,y,z),PI=Math.PI,P=a=>a.map(([r,y])=>new T.Vector2(r,y));
   const root=new T.Group(),obj=new T.Group(),env=new T.Group();

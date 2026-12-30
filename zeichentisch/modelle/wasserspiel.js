@@ -3,6 +3,10 @@
 (self.MODELLE??=[]).push({id:'wasserspiel',name:'Wasserspiel',beschreibung:'Zeichnung des Wasserspiels mit Kippeimern, drehbar',start:'Von vorne links',format:'lang',
   blatt:(w,h)=>w<h?1.31:1.45,
   ansichten:{'Von vorne links':[-25,-3,13.6],'Von vorne':[-7,0,13.6],'Von vorne rechts':[15,4,13.6],'Von rechts':[105,2,13.6],'Von hinten':[200,10,13.7],'Von links':[-90,0,13.6],'Über Eck':[45,0,13.6],'Isometrie':[-45,35,14.4],'Von oben':[-25,88,11],'Von unten':[-25,-30,13.7]},
+  // Jede Halterung bleibt an ihrem Pfosten, die Eimer bleiben in der Mitte
+  anleitung:(()=>{const w=2.3,P=[[7,-w,0,0],[8,0,0,w],[9,w,0,0],[10,0,0,-w]],H=['43 46 52 53 60 61','40 41 45 47 49 51 57 59','42 50 55 58 63','44 48 54 56 62 64'],oben=[[-2,7,0],[0,7,2],[2,7,0],[0,7,-2]],unten=[[-1.1,2.58,0],[0,2.58,1.1],[1.1,2.58,0],[0,2.58,-1.1]];
+    return[['Kugel mit Antenne',1,[['14-16',0,3.4,0]]],['Oberteil',1,[['11-13 17 18',0,1.8,0]]],['Rohrpfosten',4,P.map(([i,x,y,z],k)=>[i,x,y,z,{p:[unten[k]],still:k>1}])],['Halterung',25,P.map(([,x,y,z],k)=>[H[k],x,y,z,{p:[],still:k>1}])],['Kippeimer',13,Array.from({length:13},(_,i)=>[20+i,0,0,0,{still:i!==3&&i!==12}])],
+      ['Querrohr',1,[['70 71',-2.6,-.9,-2.6]]],['Nabe',1,[['2-6']]],['Sockel',1,[[1,0,-1.4,0]]],['Fallrohr',1,[['72 73',0,-1.2,2.2]]],['Zulaufrohr',1,[['74-76',0,-1.2,-3]]]]})(),
   bau(T){
   const {V,lerp,add,box,rohr}=HILFE(T),HOCH=2.5,root=new T.Group(),obj=new T.Group(),env=new T.Group(),Y=V(0,1,0);
   const P={a:V(-2,0,0),b:V(0,0,2),c:V(2,0,0),d:V(0,0,-2)};

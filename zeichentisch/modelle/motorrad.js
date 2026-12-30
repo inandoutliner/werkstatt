@@ -3,6 +3,8 @@
 (self.MODELLE??=[]).push({id:'motorrad',name:'Schrott-Motorrad',beschreibung:'Zeichnung des Motorrads aus Schrottteilen, drehbar',start:'Von vorne links',format:'quer',
   blatt:(w,h)=>w<h?h/w:1,
   ansichten:{'Von vorne links':[-34,18,14.2],'Von links':[2,6,12.4],'Von hinten links':[52,24,15.2],'Von rechts vorne':[208,26,14.2],'Von hinten':[96,16,15.5],'Von vorne':[-90,10,15.5],'Seite':[0,0,12.1],'Von oben':[0,88,10.3],'Isometrie':[-45,35,14.7],'Von unten':[-35,-32,13.4]},
+  anleitung:[['Vorderrad',1,[['1 2',-2.6,-1.4,0]]],['Hinterrad',1,[['3 4 59',3,-.4,0]]],['Gabel',1,[['5-17',-1.7,.5,0,{p:[[-2.1,3.2,0]]}]]],['Lenker',2,[['31',-.6,3,.7],['32',-.6,3,-.7]]],['Tank mit Lenkkopf',1,[['18-27',0,1.7,0]]],['Verbindungsrohr',1,[[30,.7,1.5,0]]],
+    ['Sitz',1,[['65 66 70',.5,3.1,0]]],['Heckplatte',1,[['67-69',2.6,2.3,0]]],['Federbein',2,[['47 49',1,.7,1.9],['48 50',1,.7,-1.9]]],['Rahmen',1,[['33-46 57 58']]],['Motorattrappe',1,[['51-56 60-64',0,-2.3,0]]]],
   bau(T){
   const {V,lerp,add,rohr,loft}=HILFE(T),root=new T.Group(),obj=new T.Group(),env=new T.Group(),Y=V(0,1,0);
   const kante=g=>{g=g.index?g.toNonIndexed():g;g.computeVertexNormals();return g};
