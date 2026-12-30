@@ -3,6 +3,8 @@
 (self.MODELLE??=[]).push({id:'dreirad',name:'Schrott-Dreirad',beschreibung:'Zeichnung des Dreirads aus Schrottteilen, drehbar',start:'Von vorne links',format:'quer',
   blatt:(w,h)=>w<h?h/w*.95:w>h?.86:1.02,
   ansichten:{'Von vorne links':[52,24,13.3],'Von der Seite':[88,12,11.8],'Andere Seite':[-90,14,12.4],'Von vorne':[-8,20,15.3],'Von hinten':[184,30,16.0],'Von hinten rechts':[-132,30,15.5],'Von oben':[90,88,11.8],'Isometrie':[45,35,14.5]},
+  anleitung:[['Vorderrad',1,[['9-12 29-32',0,-.6,5]]],['Hinterrad',2,[['1-3',2,0,0],['5-7',-2,0,0]]],['Rahmen mit Achse',1,[['13-23']]],['Fußstange',1,[['24-26',0,-1.9,1.6]]],['Gabel',1,[['27 28 33-36',0,.4,2.6,{p:[[0,3.4,4.6]]}]]],
+    ['Lenkstange',2,[['37 39',2.2,3,1],['38 40',-1.6,3.2,1]]],['Schraubenschlüssel',3,[['41-43',3.6,-1.2,3]]],['Lampe',1,[['44-51',.6,3.6,3.6]]],['Tröte',2,[['52-55 66',3.6,2,3.4],['56-59 67',-2.6,2.6,4.6]]],['Sattel',1,[['60-65',0,2.4,-1]]]],
   bau(T){
   const {V,lerp,add,kurve,loft,umriss,abstand,blech}=HILFE(T),PI=Math.PI,root=new T.Group(),obj=new T.Group(),env=new T.Group();
   const v=p=>p.isVector3?p:V(...p),dreh=(a,n=48)=>new T.LatheGeometry(a.map(p=>new T.Vector2(...p)),n);

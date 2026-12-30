@@ -3,6 +3,9 @@
 (self.MODELLE??=[]).push({id:'maoritor',name:'Māori-Tor',beschreibung:'Zeichnung des geschnitzten Māori-Tors, drehbar',start:'Schräg von rechts',format:'quer',
   blatt:(w,h)=>w<h?1.3*h/w*.82:w>h?1.02:1.4,
   ansichten:{'Schräg von rechts':[32,1,13.6],'Schräg von links':[-34,1,13.6],'Vorne':[0,0,12.6],'Rückseite':[180,0,12.6],'Rückseite schräg':[-148,1,13.6],'Von der Seite':[68,1,14.2],'Von unten':[24,-22,13.8],'Von oben':[20,40,13.4],'Isometrie':[45,35,14]},
+  bauBlick:[22,16],
+  anleitung:[['Pfosten',2,[[10,0,-2,0],[14,0,-2,0]]],['Arm mit Hand',2,[['50-58',-1.1,.9,1.4,{p:[[-4.6,7.3,-.1]],von:[0,-2,0]}],['20-28',1.1,.9,1.4,{p:[[4.6,7.3,-.1]],von:[0,-2,0]}]]],['Mittelbrett',1,[['1']]],['Kopfplatte',2,[['3 4',-.7,-1.9,2.4],['2 5',.7,-1.9,2.4]]],['Kopf',1,[['6-9 12',0,-3.6,4.2]]],['Federn',1,[[13,0,2.2,-1.6]]],
+    ['Mutter',2,[['16 17',0,3.7,-3,{p:[[-.33,9.24,-.3],[.24,9.24,-.3]],von:[0,2.2,-1.6]}]]],['Pfostenbolzen',4,[['18 19',0,-2.9,-2.2,{p:[[4.6,7.2,-.5],[-4.55,7,-.5]],von:[0,-2,0]}]]]],
   bau(T){
   const {V,lerp,add,box}=HILFE(T),PI=Math.PI,root=new T.Group(),obj=new T.Group(),env=new T.Group();
   // Nachgezeichnete Umrisse und Schnitzlinien: Ziffern zur Basis 89, Startpunkt absolut, dann Schritte. 360 Punkte = 1 Einheit

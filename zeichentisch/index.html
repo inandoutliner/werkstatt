@@ -13,6 +13,7 @@
 <style>
 @font-face{font-family:Jost;src:url(fremd/jost.woff2) format('woff2');font-weight:100 900;font-display:swap}
 @font-face{font-family:Handschrift;src:url(fremd/jost.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:Technik;src:url(technik.ttf);font-display:swap}
 :root{color-scheme:light dark;--bg:light-dark(#2456a6,#0f2a57);--panel:light-dark(#1b4488,#0a1f42);--ink:#fff;--soft:light-dark(#d5e2f7,#b9cbe8);--hot:#ffd84a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -59,7 +60,7 @@ figure{position:relative;margin:0;display:grid;gap:8px;align-content:start}
 figure img{width:100%;background:#fff;display:block;-webkit-touch-callout:default}
 figcaption{font-size:15px;color:var(--soft)}
 section.out{background:var(--panel);margin:0 -16px;padding:20px 16px}
-#msg:empty{display:none}#msg{color:#fff;font-weight:500}
+#msg:empty,#hinweis:empty,button[hidden]{display:none}#msg{color:#fff;font-weight:500}
 @media(max-width:799px){main{gap:12px}h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 @media(min-width:800px){#sheet{width:460px}#reiter{flex-wrap:wrap;margin:0;padding:0}main{grid-template-columns:460px minmax(0,1fr);gap:28px 36px;padding:28px}#modelle{grid-column:1/-1;margin:0;padding:4px 0 8px}section.out{grid-column:1/-1;margin:0;padding:24px;border-radius:4px}}
 body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
@@ -72,7 +73,7 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
 </div>
 <div class="panel">
 <nav id="reiter" aria-label="Optionen"></nav>
-<div class="opt" id="o-stil" data-name="Stil"><div class="row" data-opt="stil"></div></div>
+<div class="opt" id="o-stil" data-name="Stil"><div class="row" data-opt="stil"></div><p id="hinweis"></p></div>
 <div class="opt" id="o-zeichnung" data-name="Zeichnung"><div class="row" id="flags"></div></div>
 <div class="opt" id="o-strich" data-name="Strich"><div class="row" data-opt="line"></div></div>
 <div class="opt" id="o-screenshot" data-name="Screenshot"><div class="row" id="art"></div><button class="main" id="shoot">Screenshot aufnehmen</button></div>
@@ -90,25 +91,25 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
 <p id="hint">Noch keiner da. Such dir oben eine Perspektive aus und nimm sie auf.</p>
 <p id="msg" role="status"></p><div id="shots"></div></section>
 </main>
-<script src="fremd/three.min.js?5591cc6acf"></script>
-<script src="modelle/hilfe.js?5591cc6acf"></script>
-<script src="modelle/hand.js?5591cc6acf"></script>
-<script src="modelle/trinkbrunnen.js?5591cc6acf"></script>
-<script src="modelle/gartenpavillon.js?5591cc6acf"></script>
-<script src="modelle/elefant.js?5591cc6acf"></script>
-<script src="modelle/pizza.js?5591cc6acf"></script>
-<script src="modelle/stuhl.js?5591cc6acf"></script>
-<script src="modelle/armlehnstuhl.js?5591cc6acf"></script>
-<script src="modelle/dreirad.js?5591cc6acf"></script>
-<script src="modelle/motorrad.js?5591cc6acf"></script>
-<script src="modelle/tuermchenhaus.js?5591cc6acf"></script>
-<script src="modelle/wasserspiel.js?5591cc6acf"></script>
-<script src="modelle/maoritor.js?5591cc6acf"></script>
-<script src="modelle/kameramast.js?5591cc6acf"></script>
-<script src="app.js?5591cc6acf"></script>
+<script src="fremd/three.min.js?482cf837fa"></script>
+<script src="modelle/hilfe.js?482cf837fa"></script>
+<script src="modelle/hand.js?482cf837fa"></script>
+<script src="modelle/trinkbrunnen.js?482cf837fa"></script>
+<script src="modelle/gartenpavillon.js?482cf837fa"></script>
+<script src="modelle/elefant.js?482cf837fa"></script>
+<script src="modelle/pizza.js?482cf837fa"></script>
+<script src="modelle/stuhl.js?482cf837fa"></script>
+<script src="modelle/armlehnstuhl.js?482cf837fa"></script>
+<script src="modelle/dreirad.js?482cf837fa"></script>
+<script src="modelle/motorrad.js?482cf837fa"></script>
+<script src="modelle/tuermchenhaus.js?482cf837fa"></script>
+<script src="modelle/wasserspiel.js?482cf837fa"></script>
+<script src="modelle/maoritor.js?482cf837fa"></script>
+<script src="modelle/kameramast.js?482cf837fa"></script>
+<script src="app.js?482cf837fa"></script>
 <script>
 // Beim Öffnen und Zurückkehren nach einem neuen Stand sehen und dann neu laden (nicht, solange Screenshots offen sind)
-{const S='5591cc6acf',sieh=async()=>{try{
+{const S='482cf837fa',sieh=async()=>{try{
   const n=(await (await fetch(location.pathname,{cache:'reload'})).text()).match(/const S='([0-9a-f]+)'/)?.[1];
   if(n&&n!==S&&sessionStorage.neu!==n&&!document.querySelector('#shots figure')){sessionStorage.neu=n;location.reload()}
 }catch(e){}};

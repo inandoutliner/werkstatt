@@ -3,6 +3,8 @@
 (self.MODELLE??=[]).push({id:'armlehnstuhl',name:'Armlehnstuhl',beschreibung:'Zeichnung des Armlehnstuhls aus Stahlrohr und Schichtholz, drehbar',start:'Von vorne rechts',format:'hoch',
   blatt:(w,h)=>w<h?h/w:w>h?1.12:1.05,
   ansichten:{'Von vorne rechts':[35,22,15.3],'Von der Seite':[82,16,15.3],'Von vorne oben':[0,52,15.3],'Von hinten rechts':[140,16,15.3],'Von hinten':[184,6,15.3],'Frontal':[0,0,15.3],'Seite':[90,0,15.3],'Von oben':[0,88,13],'Isometrie':[45,35,15.3],'Von unten':[150,-35,15.3]},
+  anleitung:[['Rückenlehne',1,[['8-11',0,4,0,{p:[[-1.3,6.3,-1.6],[1.3,6.3,-1.6]]}]]],['Sitz',1,[[7,0,3.4,.3,{p:[[-1.2,4.2,.3],[1.2,4.2,.3]]}]]],['Gestell',1,[['1 4']]],
+    ['Hinterbein',2,[[2,2.4,0,0,{p:[[1.02,3.76,.27]]}],[3,-2.4,0,0,{p:[[-1.02,3.76,.27]]}]]],['Bügel mit Strebe',1,[['5 6',0,0,-3.4,{p:[[0,3.98,-.72]]}]]]],
   bau(T){
   const {V,lerp,add,kurve,rohr,umriss,abstand,blech}=HILFE(T),root=new T.Group(),obj=new T.Group(),env=new T.Group(),q=.115;
   const spiegel=(l,s)=>l.map(([x,y,z,r])=>[V(s*x,y,z),r]);

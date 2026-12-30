@@ -3,6 +3,8 @@
 (self.MODELLE??=[]).push({id:'trinkbrunnen',name:'Trinkbrunnen',beschreibung:'Zeichnung des Trinkbrunnens, drehbar',start:'Von vorne rechts',format:'hoch',
   blatt:(w,h)=>w<h?h/w:1.22, // Zoomfaktor je Blattformat
   ansichten:{'Von vorne rechts':[35,30,14.6],'Von vorne links':[-31,5,14.4],'Von hinten':[149,40,14.6],'Frontal':[0,0,14.4],'Rechte Seite':[90,0,14.4],'Linke Seite':[-90,0,14.4],'Rückseite':[180,10,14.4],'Von oben':[0,88,9],'Isometrie':[45,35,14.8]}, // Winkel links/rechts, oben/unten, Bildgröße
+  anleitung:[['Säule mit Nische',1,[['1 3-7 9 15']]],['Trinkhahn',1,[['41-47',0,2,0]]],['Tropfsieb',1,[[2,0,1.7,0]]],['Druckknopf',1,[['10 11',0,0,3]]],['Schild',1,[[12,0,1.2,3]]],['Ablaufsieb',1,[[8,0,-.4,3.4,{p:[[0,5.7,1.24]]}]]],
+    ['Wartungsklappe',1,[['13 14',0,0,-4]]],['Klappenschraube',6,[['16-21',0,0,-5.6,{p:[[1.6,9,-1.3],[-1.6,9,-1.3],[1.6,2,-1.3],[-1.6,2,-1.3]]}]]],['Fußring',1,[[30,0,-2.6,0,{p:[[2.3,.1,0],[-2.3,.1,0]]}]]],['Fußschraube',5,[['31-40',0,-1.1,0,{p:[]}]]]],
   bau(T){
   const V=(x,y,z)=>new T.Vector3(x,y,z), P=a=>a.map(([r,y])=>new T.Vector2(r,y)), PI=Math.PI;
   const root=new T.Group(), obj=new T.Group(), env=new T.Group(), zaun=new T.Group();

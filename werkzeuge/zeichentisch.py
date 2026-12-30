@@ -3,7 +3,7 @@
 
     python3 werkzeuge/zeichentisch.py <Quellordner>
 
-Kopiert app.js, modelle/ und bilder/ unverändert und passt nur index.html an: three.js und Jost
+Kopiert app.js, technik.ttf (Barlow, OFL), modelle/ und bilder/ unverändert und passt nur index.html an: three.js und Jost
 liegen lokal, dazu Icon und Manifest für den Home-Bildschirm. handschrift.ttf wird NICHT kopiert
 (dieses Repo ist öffentlich), Standard ist hier die neutrale Jost. Eigene Schriften lädt man in der App.
 """
@@ -56,7 +56,9 @@ if rest := re.findall(r'(?:src|href)="?https?://[^" >]+', h):
 if 'handschrift.ttf' in h + (quelle / 'app.js').read_text():
     sys.exit('handschrift.ttf wird noch direkt geladen')
 
-shutil.copyfile(quelle / 'app.js', ziel / 'app.js')
+# technik.ttf = Barlow Medium für die Bauanleitung, OFL, Lizenztext liegt daneben
+for f in ('app.js', 'technik.ttf', 'technik-OFL.txt'):
+    shutil.copyfile(quelle / f, ziel / f)
 for ordner, art in (('modelle', '*.js'), ('bilder', '*.png')):
     shutil.rmtree(ziel / ordner, ignore_errors=True)
     (ziel / ordner).mkdir()
@@ -67,7 +69,7 @@ for f in (ziel / 'modelle').glob('*.js'):
     f.write_text(re.sub(r",\['Ph\. [^\]]*\]", '', f.read_text()))
 # Kennung aus dem Inhalt, an jede Datei gehängt: neue Stände kommen nie halb aus dem Zwischenspeicher
 h = ersetze(r'</body>', FRISCH + '</body>', h)
-dateien = sorted(f for o in ('modelle', 'bilder', 'fremd') for f in (ziel / o).iterdir()) + [ziel / 'app.js']
+dateien = sorted(f for o in ('modelle', 'bilder', 'fremd') for f in (ziel / o).iterdir()) + [ziel / 'app.js', ziel / 'technik.ttf']
 stand = hashlib.sha256(h.encode() + b''.join(f.read_bytes() for f in dateien)).hexdigest()[:10]
 h = re.sub(r'(<script src="[^"]+\.js)"', rf'\1?{stand}"', h).replace("const S='STAND'", f"const S='{stand}'")
 (ziel / 'index.html').write_text(h)

@@ -3,6 +3,11 @@
 (self.MODELLE??=[]).push({id:'hand',name:'Hand mit Dose',beschreibung:'Zeichnung der Holzhand, drehbar',start:'Von rechts unten',format:'hoch',
   blatt:(w,h)=>w<h?h/w:w>h?1.22:1, // Zoomfaktor je Blattformat
   ansichten:{'Von rechts unten':[38,-34,16.5],'Straßenseite':[78,-24,16],'Frontal':[0,0,17],'Seite':[90,0,16],'Andere Seite':[-90,0,16],'Handfläche':[-52,14,16],'Von oben':[0,88,15],'Isometrie':[45,35,15],'Froschblick':[20,-65,15]}, // Winkel links/rechts, oben/unten, Bildgröße
+  // Finger entlang ihrer eigenen Richtung auseinanderziehen, h rechnet Handachsen (u,v,w) in Weltachsen um
+  anleitung:(()=>{const g=Math.PI/180,s=Math.sin(46*g),k=Math.cos(46*g),q=Math.sin(28*g),c=Math.cos(28*g),h=(u,v,w)=>[q*u+c*w,k*c*u+s*v-k*q*w,-s*c*u+k*v+s*q*w],F=[],D=[];
+    [[[-8,14,72],2],[[-6,24,84],0],[[-3,34,88],-4],[[0,40,84],-9]].forEach(([W,sp],f)=>{const p=[(1.5-f)*.55,0,0];W.forEach((w,i)=>{const a=w*g,b=sp*g,e=1.15;p[0]+=e*Math.sin(b)*Math.cos(a);p[1]+=e*Math.cos(b)*Math.cos(a);p[2]-=e*Math.sin(a);F.push([3+f*3+i,...h(...p),{still:i!==1||f%3!==0}])})});
+    {const p=[0,0,0];[[.64,.62,-.46],[.2,.88,-.42],[-.1,.58,-.81]].forEach((d,i)=>{d.forEach((v,j)=>p[j]+=v*1.3);D.push([15+i,...h(...p),{still:i!==1}])})}
+    return[['Handfläche',1,[[1]]],['Unterarm',1,[[2,...h(0,-2,0)]]],['Fingerglied',12,F],['Daumenglied',3,D],['Dose',1,[['18-24',...h(-7.2,-4.5,0)]]]]})(),
   bau(T){
   const V=(x,y,z)=>new T.Vector3(x,y,z), root=new T.Group(), hand=new T.Group(), facade=new T.Group();
   let id=1;
