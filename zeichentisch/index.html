@@ -91,26 +91,27 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
 <p id="hint">Noch keiner da. Such dir oben eine Perspektive aus und nimm sie auf.</p>
 <p id="msg" role="status"></p><div id="shots"></div></section>
 </main>
-<script src="fremd/three.min.js?fb057a3a02"></script>
-<script src="modelle/hilfe.js?fb057a3a02"></script>
-<script src="modelle/hand.js?fb057a3a02"></script>
-<script src="modelle/trinkbrunnen.js?fb057a3a02"></script>
-<script src="modelle/gartenpavillon.js?fb057a3a02"></script>
-<script src="modelle/elefant.js?fb057a3a02"></script>
-<script src="modelle/pizza.js?fb057a3a02"></script>
-<script src="modelle/stuhl.js?fb057a3a02"></script>
-<script src="modelle/armlehnstuhl.js?fb057a3a02"></script>
-<script src="modelle/dreirad.js?fb057a3a02"></script>
-<script src="modelle/motorrad.js?fb057a3a02"></script>
-<script src="modelle/tuermchenhaus.js?fb057a3a02"></script>
-<script src="modelle/wasserspiel.js?fb057a3a02"></script>
-<script src="modelle/maoritor.js?fb057a3a02"></script>
-<script src="modelle/kameramast.js?fb057a3a02"></script>
-<script src="modelle/picknicktisch.js?fb057a3a02"></script>
-<script src="app.js?fb057a3a02"></script>
+<script src="fremd/three.min.js?751f9a8d55"></script>
+<script src="modelle/hilfe.js?751f9a8d55"></script>
+<script src="modelle/hand.js?751f9a8d55"></script>
+<script src="modelle/trinkbrunnen.js?751f9a8d55"></script>
+<script src="modelle/gartenpavillon.js?751f9a8d55"></script>
+<script src="modelle/elefant.js?751f9a8d55"></script>
+<script src="modelle/pizza.js?751f9a8d55"></script>
+<script src="modelle/stuhl.js?751f9a8d55"></script>
+<script src="modelle/armlehnstuhl.js?751f9a8d55"></script>
+<script src="modelle/dreirad.js?751f9a8d55"></script>
+<script src="modelle/motorrad.js?751f9a8d55"></script>
+<script src="modelle/tuermchenhaus.js?751f9a8d55"></script>
+<script src="modelle/wasserspiel.js?751f9a8d55"></script>
+<script src="modelle/maoritor.js?751f9a8d55"></script>
+<script src="modelle/kameramast.js?751f9a8d55"></script>
+<script src="modelle/picknicktisch.js?751f9a8d55"></script>
+<script src="modelle/rivendellpfosten.js?751f9a8d55"></script>
+<script src="app.js?751f9a8d55"></script>
 <script>
 // Beim Öffnen und Zurückkehren nach einem neuen Stand sehen und dann neu laden (nicht, solange Screenshots offen sind)
-{const S='fb057a3a02',sieh=async()=>{try{
+{const S='751f9a8d55',sieh=async()=>{try{
   const n=(await (await fetch(location.pathname,{cache:'reload'})).text()).match(/const S='([0-9a-f]+)'/)?.[1];
   if(n&&n!==S&&sessionStorage.neu!==n&&!document.querySelector('#shots figure')){sessionStorage.neu=n;location.reload()}
 }catch(e){}};
