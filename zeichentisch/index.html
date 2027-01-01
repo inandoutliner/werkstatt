@@ -91,30 +91,31 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
 <p id="hint">Noch keiner da. Such dir oben eine Perspektive aus und nimm sie auf.</p>
 <p id="msg" role="status"></p><div id="shots"></div></section>
 </main>
-<script src="fremd/three.min.js?b1961a6dca"></script>
-<script src="modelle/hilfe.js?b1961a6dca"></script>
-<script src="modelle/hand.js?b1961a6dca"></script>
-<script src="modelle/trinkbrunnen.js?b1961a6dca"></script>
-<script src="modelle/gartenpavillon.js?b1961a6dca"></script>
-<script src="modelle/elefant.js?b1961a6dca"></script>
-<script src="modelle/pizza.js?b1961a6dca"></script>
-<script src="modelle/stuhl.js?b1961a6dca"></script>
-<script src="modelle/armlehnstuhl.js?b1961a6dca"></script>
-<script src="modelle/dreirad.js?b1961a6dca"></script>
-<script src="modelle/motorrad.js?b1961a6dca"></script>
-<script src="modelle/tuermchenhaus.js?b1961a6dca"></script>
-<script src="modelle/wasserspiel.js?b1961a6dca"></script>
-<script src="modelle/maoritor.js?b1961a6dca"></script>
-<script src="modelle/kameramast.js?b1961a6dca"></script>
-<script src="modelle/picknicktisch.js?b1961a6dca"></script>
-<script src="modelle/rivendellpfosten.js?b1961a6dca"></script>
-<script src="modelle/tellerregal.js?b1961a6dca"></script>
-<script src="modelle/kiwi-teile.js?b1961a6dca"></script>
-<script src="modelle/motorkiwi.js?b1961a6dca"></script>
-<script src="app.js?b1961a6dca"></script>
+<script src="fremd/three.min.js?9e7c5286b0"></script>
+<script src="modelle/hilfe.js?9e7c5286b0"></script>
+<script src="modelle/hand.js?9e7c5286b0"></script>
+<script src="modelle/trinkbrunnen.js?9e7c5286b0"></script>
+<script src="modelle/gartenpavillon.js?9e7c5286b0"></script>
+<script src="modelle/elefant.js?9e7c5286b0"></script>
+<script src="modelle/pizza.js?9e7c5286b0"></script>
+<script src="modelle/stuhl.js?9e7c5286b0"></script>
+<script src="modelle/armlehnstuhl.js?9e7c5286b0"></script>
+<script src="modelle/dreirad.js?9e7c5286b0"></script>
+<script src="modelle/motorrad.js?9e7c5286b0"></script>
+<script src="modelle/tuermchenhaus.js?9e7c5286b0"></script>
+<script src="modelle/wasserspiel.js?9e7c5286b0"></script>
+<script src="modelle/maoritor.js?9e7c5286b0"></script>
+<script src="modelle/kameramast.js?9e7c5286b0"></script>
+<script src="modelle/picknicktisch.js?9e7c5286b0"></script>
+<script src="modelle/rivendellpfosten.js?9e7c5286b0"></script>
+<script src="modelle/tellerregal.js?9e7c5286b0"></script>
+<script src="modelle/haengeschrank.js?9e7c5286b0"></script>
+<script src="modelle/kiwi-teile.js?9e7c5286b0"></script>
+<script src="modelle/motorkiwi.js?9e7c5286b0"></script>
+<script src="app.js?9e7c5286b0"></script>
 <script>
 // Beim Öffnen und Zurückkehren nach einem neuen Stand sehen und dann neu laden (nicht, solange Screenshots offen sind)
-{const S='b1961a6dca',sieh=async()=>{try{
+{const S='9e7c5286b0',sieh=async()=>{try{
   const n=(await (await fetch(location.pathname,{cache:'reload'})).text()).match(/const S='([0-9a-f]+)'/)?.[1];
   if(n&&n!==S&&sessionStorage.neu!==n&&!document.querySelector('#shots figure')){sessionStorage.neu=n;location.reload()}
 }catch(e){}};
